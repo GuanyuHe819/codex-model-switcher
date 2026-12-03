@@ -1,0 +1,14 @@
+/dist/
+/artifacts/
+*.exe
+*.zip
+*.dpapi
+*.bin
+*.tmp
+.env*
+auth.json
+config.toml
+providers.json
+settings.json
+*.log
+__pycache__/

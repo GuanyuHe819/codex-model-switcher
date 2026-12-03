@@ -1,0 +1,44 @@
+name: Windows build and acceptance tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan source and reachable history
+        shell: pwsh
+        run: python tools/scan_release.py . --history .
+      - name: Build and test
+        shell: pwsh
+        run: |
+          $env:CMS_TEST_ROOT = $env:RUNNER_TEMP
+          .\build.ps1 -OutputDirectory .\dist -Test
+          .\tools\Test-DeepSeekLive.ps1 -CompileOnly
+      - name: Package and scan
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path artifacts, portable -Force | Out-Null
+          Copy-Item -LiteralPath dist/CodexModelSwitcher.exe, README.md, LICENSE, SECURITY.md, CHANGELOG.md -Destination portable
+          Copy-Item -LiteralPath docs -Destination portable -Recurse
+          Compress-Archive -Path portable/* -DestinationPath artifacts/CodexModelSwitcher-Windows.zip
+          python tools/scan_release.py artifacts dist/CodexModelSwitcher.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Release scan failed.' }
+          @(Get-FileHash -LiteralPath artifacts/CodexModelSwitcher-Windows.zip, dist/CodexModelSwitcher.exe) |
+            ForEach-Object { "$($_.Hash.ToLowerInvariant())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content -LiteralPath artifacts/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v7
+        with:
+          name: codex-model-switcher-windows
+          path: |
+            dist/CodexModelSwitcher.exe
+            artifacts/*

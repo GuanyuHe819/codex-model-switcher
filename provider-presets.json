@@ -1,0 +1,228 @@
+[
+  {
+    "Id": "openai-api",
+    "Name": "OpenAI API",
+    "BaseUrl": "https://api.openai.com/v1",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000001",
+    "Models": [
+      {
+        "Id": "gpt-5-mini",
+        "Name": "GPT-5 mini",
+        "Reasoning": "low",
+        "ContextWindow": 400000,
+        "Tools": "Yes",
+        "Vision": "Yes"
+      }
+    ],
+    "Documentation": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "deepseek",
+    "Name": "DeepSeek",
+    "BaseUrl": "https://api.deepseek.com",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "473de909b4574eb98f58810c1b7e6bfa",
+    "Models": [
+      {
+        "Id": "deepseek-flash",
+        "Name": "DeepSeek Flash",
+        "Reasoning": "high",
+        "ContextWindow": 1000000,
+        "Tools": "Yes",
+        "Vision": "Yes"
+      },
+      {
+        "Id": "deepseek-v4-pro",
+        "Name": "DeepSeek V4 Pro",
+        "Reasoning": "high",
+        "ContextWindow": 1000000,
+        "Tools": "Yes",
+        "Vision": "No"
+      }
+    ],
+    "Documentation": "https://api-docs.deepseek.com/quick_start/agent_integrations/codex/",
+    "DeepSeekOptions": true
+  },
+  {
+    "Id": "kimi",
+    "Name": "Kimi / Moonshot AI",
+    "BaseUrl": "https://api.moonshot.ai/v1",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000003",
+    "Models": [
+      {
+        "Id": "kimi-k3.1-pro",
+        "Name": "Kimi K3.1 Pro",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      },
+      {
+        "Id": "kimi-k3",
+        "Name": "Kimi K3",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://platform.kimi.ai/docs/api/responses",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "qwen",
+    "Name": "Qwen / Alibaba Model Studio",
+    "BaseUrl": "",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000004",
+    "Models": [
+      {
+        "Id": "qwen4-max",
+        "Name": "Qwen4 Max",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://www.alibabacloud.com/help/en/model-studio/compatibility-with-openai-responses-api",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "glm",
+    "Name": "GLM / Z.AI",
+    "BaseUrl": "https://api.z.ai/api/paas/v4",
+    "Protocol": "Chat Completions",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000005",
+    "Models": [
+      {
+        "Id": "glm-5.4",
+        "Name": "GLM-5.4",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://docs.z.ai/api-reference/llm/chat-completion",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "minimax",
+    "Name": "MiniMax",
+    "BaseUrl": "https://api.minimax.io/v1",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000006",
+    "Models": [
+      {
+        "Id": "MiniMax-M3.1-Flash",
+        "Name": "MiniMax M3.1 Flash",
+        "Reasoning": "low",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      },
+      {
+        "Id": "MiniMax-M3",
+        "Name": "MiniMax M3",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://platform.minimax.io/docs/api-reference/responses-create",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "openrouter",
+    "Name": "OpenRouter",
+    "BaseUrl": "https://openrouter.ai/api/v1",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "00000000000000000000000000000007",
+    "Models": [
+      {
+        "Id": "openai/gpt-5-mini",
+        "Name": "GPT-5 mini via OpenRouter",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://openrouter.ai/docs/api/api-reference/responses/create-responses",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "local-ai",
+    "Name": "Local AI (custom server)",
+    "BaseUrl": "",
+    "Protocol": "Responses",
+    "Auth": "None",
+    "CredentialRef": "00000000000000000000000000000008",
+    "Models": [],
+    "Documentation": "https://learn.chatgpt.com/docs/config-file/config-advanced",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "ollama-local",
+    "Name": "Ollama (local)",
+    "BaseUrl": "http://localhost:11434/v1",
+    "Protocol": "Responses",
+    "Auth": "None",
+    "CredentialRef": "00000000000000000000000000000009",
+    "Models": [
+      {
+        "Id": "qwen3:8b",
+        "Name": "Qwen3 8B",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://docs.ollama.com/api/openai-compatibility",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "lm-studio",
+    "Name": "LM Studio (local)",
+    "BaseUrl": "http://localhost:1234/v1",
+    "Protocol": "Responses",
+    "Auth": "None",
+    "CredentialRef": "0000000000000000000000000000000a",
+    "Models": [
+      {
+        "Id": "openai/gpt-oss-20b",
+        "Name": "GPT-OSS 20B",
+        "Reasoning": "",
+        "ContextWindow": 0,
+        "Tools": "Unknown",
+        "Vision": "Unknown"
+      }
+    ],
+    "Documentation": "https://lmstudio.ai/docs/developer/openai-compat/responses",
+    "DeepSeekOptions": false
+  },
+  {
+    "Id": "custom",
+    "Name": "Custom Provider",
+    "BaseUrl": "",
+    "Protocol": "Responses",
+    "Auth": "Encrypted API key",
+    "CredentialRef": "0000000000000000000000000000000b",
+    "Models": [],
+    "Documentation": "",
+    "DeepSeekOptions": false
+  }
+]
