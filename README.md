@@ -8,7 +8,7 @@ This independent third-party project has no affiliation with OpenAI, DeepSeek, M
 
 ## Download
 
-Pick the Windows ZIP from [Releases](https://github.com/GuanyuHe819/codex-model-switcher/releases) when available. The release candidate is unsigned. Download its checksum manifest and compare the listed SHA-256 with the Windows ZIP and extracted executable before opening them. A matching checksum checks file integrity, not publisher identity.
+Download the [Windows ZIP](https://github.com/GuanyuHe819/codex-model-switcher/releases/download/v1.0.0-rc.1/CodexModelSwitcher-v1.0.0-rc.1-Windows.zip) and [SHA256SUMS.txt](https://github.com/GuanyuHe819/codex-model-switcher/releases/download/v1.0.0-rc.1/SHA256SUMS.txt) from the [RC1 pre-release](https://github.com/GuanyuHe819/codex-model-switcher/releases/tag/v1.0.0-rc.1). The release candidate is unsigned. Download its checksum manifest and compare the listed SHA-256 with the Windows ZIP and extracted executable before opening them. A matching checksum checks file integrity, not publisher identity.
 
 Use your own account and API key from the selected provider. Third-party API requests can incur separate charges. An endpoint described as OpenAI-compatible does not necessarily implement Codex's Responses API requirements.
 
