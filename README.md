@@ -6,6 +6,12 @@ This independent third-party project has no affiliation with OpenAI, DeepSeek, M
 
 ![Codex Model Switcher dashboard](docs/screenshots/dashboard-light.png)
 
+## Download
+
+Pick the Windows ZIP from [Releases](https://github.com/GuanyuHe819/codex-model-switcher/releases) when available. The release candidate is unsigned. Download its checksum manifest and compare the listed SHA-256 with the Windows ZIP and extracted executable before opening them. A matching checksum checks file integrity, not publisher identity.
+
+Use your own account and API key from the selected provider. Third-party API requests can incur separate charges. An endpoint described as OpenAI-compatible does not necessarily implement Codex's Responses API requirements.
+
 ## Quick start
 
 1. Extract the portable archive and open **CodexModelSwitcher.exe**. Windows 11 includes the .NET Framework runtime. No installer or elevation is required.
@@ -81,3 +87,7 @@ Screenshots use synthetic configuration.
 ![Provider registry](docs/screenshots/providers-light.png)
 
 ![Dark dashboard](docs/screenshots/dashboard-dark.png)
+
+## Project information
+
+[Roadmap](ROADMAP.md) | [Contributing](CONTRIBUTING.md) | [MIT license](LICENSE)
