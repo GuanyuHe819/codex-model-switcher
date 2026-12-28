@@ -12,6 +12,10 @@ Pick the Windows ZIP from [Releases](https://github.com/GuanyuHe819/codex-model-
 
 Use your own account and API key from the selected provider. Third-party API requests can incur separate charges. An endpoint described as OpenAI-compatible does not necessarily implement Codex's Responses API requirements.
 
+## Manual validation
+
+The maintainer reports successfully switching Codex to DeepSeek in a local Windows setup on December 28, 2026. This is a manual check on one setup, not a compatibility guarantee for every DeepSeek model, endpoint, or Windows installation. The executable remains unsigned and the version remains a release candidate.
+
 ## Quick start
 
 1. Extract the portable archive and open **CodexModelSwitcher.exe**. Windows 11 includes the .NET Framework runtime. No installer or elevation is required.
@@ -32,7 +36,7 @@ A separate ChatGPT desktop process may use a different environment. Use this iso
 
 ## Provider templates
 
-Documented routes checked 2026-12-03. Account, region and local model availability vary. No preset has live compatibility certification from this project.
+Documented routes checked 2026-12-03. Account, region and local model availability vary. See the manual validation note above for the reported DeepSeek switch. Other presets are not independently certified.
 
 | Template | Protocol | Base URL or setup | Example model |
 | --- | --- | --- | --- |
@@ -58,14 +62,14 @@ The dashboard shows your selection and saved TOML separately. The running model 
 
 ## Compatibility and troubleshooting
 
-The [compatibility matrix](docs/COMPATIBILITY.md) separates documented protocols from live validation. The [acceptance checklist](docs/ACCEPTANCE.md) covers DeepSeek, local providers and the actual desktop restart that still needs approval.
+The [compatibility matrix](docs/COMPATIBILITY.md) separates documented protocols from live validation. The [acceptance checklist](docs/ACCEPTANCE.md) covers DeepSeek, local providers and desktop restart and recovery checks.
 
 - **The API test reports a network error.** Check the endpoint in your provider's official documentation and confirm Windows can resolve its hostname. A DNS failure does not identify an invalid API key.
 - **Codex stays on the previous provider.** Confirm `CODEX_HOME` in Settings, verify the saved configuration, then exit ChatGPT using its tray menu before selecting Safe Launch. Check whether project or administrator settings override the user configuration.
 - **Recovery reports an external edit.** Review the managed settings first. Use Backup & Restore to recover an eligible encrypted snapshot if you need to replace the complete TOML.
 - **Windows identifies an unknown publisher.** This release candidate is unsigned. Its detection and reputation behavior depend on how the file was acquired and on local Windows policies. Use the published checksum and normal Windows security policy to decide whether to run it.
 
-Launch uses Windows system DPI. Cross-monitor per-monitor DPI changes, real desktop restart, live provider behavior and hosted CI remain subject to acceptance. Chat Completions-only providers require a Responses gateway.
+Launch uses Windows system DPI. Cross-monitor DPI changes, independent clean-machine installation, desktop restart and recovery, and live behavior across provider models are separate checks. Chat Completions-only providers require a Responses gateway.
 
 ## Build and verify
 
