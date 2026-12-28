@@ -18,11 +18,28 @@ The maintainer reports successfully switching Codex to DeepSeek in a local Windo
 
 ## Quick start
 
-1. Extract the portable archive and open **CodexModelSwitcher.exe**. Windows 11 includes the .NET Framework runtime. No installer or elevation is required.
-2. Open **Providers**. Choose a preset or add a provider and models. For Qwen, copy the workspace-specific base URL from Model Studio. For Ollama or LM Studio, start your local server and use an installed model ID.
-3. Use **Save API Key** if the provider needs one. Select the model on **Dashboard**, then preview and save the configuration.
-4. Exit ChatGPT from its system tray menu and select **Safe Launch**. **Save & Restart** combines those steps and prompts before it starts waiting for you to exit.
-5. Use **Restore Official** for the settings captured before switching. **Backup & Restore** provides complete configuration recovery and undo for the latest change in this session.
+### 1. Open the app from the Windows ZIP
+
+- Choose **CodexModelSwitcher-v1.0.0-rc.1-Windows.zip**, not GitHub's **Source code (zip)**. The Windows ZIP is the portable app; the source archive is for building it.
+- In File Explorer, right-click the Windows ZIP, choose **Extract All…**, then open the extracted folder. Double-click **CodexModelSwitcher.exe**. There is no installer. If you only see a `src` folder and `build.ps1`, you downloaded the source archive.
+- The executable is unsigned. Check the published SHA-256 and follow your normal Windows security policy. Do not disable Windows protections to run it.
+
+### 2. Switch Codex to DeepSeek
+
+1. In **Providers**, select **DeepSeek**. Click **Save API Key** and enter your own DeepSeek API key. You do not use your ChatGPT login as the DeepSeek key.
+2. In **Dashboard**, choose **DeepSeek** under **Provider** and select the **Model** you want, such as `deepseek-flash` or `deepseek-v4-pro`. Click **Preview Configuration** to confirm the provider and model, then **Save Configuration** and confirm.
+3. Save any work in ChatGPT and quit it from the Windows system tray. Closing its window may leave it running. Back in the switcher, click **Safe Launch**.
+4. Start a **new Codex session** and send a small test prompt. A saved configuration does not prove which model is running. **Diagnostics → Test Connection** checks the selected provider separately and may incur API charges.
+
+### 3. Switch back to the official configuration
+
+On **Dashboard**, click **Restore Official** and confirm. Quit ChatGPT from the tray again, click **Safe Launch**, and start a new session. If you need to recover a previous full configuration, use **Backup & Restore** and review the snapshot before restoring it.
+
+### Add a custom provider
+
+In **Providers**, click **Add** and enter the provider's documented Responses API base URL. Select the provider, click **Add Model**, and enter the exact model ID. Use **Save API Key** if required, then follow the same preview, save, and relaunch steps. Verify the endpoint before entering any key.
+
+### Optional: test without changing your normal settings
 
 The program respects `CODEX_HOME` and defaults to `%USERPROFILE%\.codex`. Check **Settings** to confirm the file being edited. An older switcher can coexist, but use one editor at a time. For an isolated acceptance run, open a new PowerShell session:
 
